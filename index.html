@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOREST GUARD | Protect Our Forests</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: Arial, sans-serif; background: #081810; color: white; }
+
+header { padding: 20px; background: #0d2418; display: flex; justify-content: space-between; align-items: center; }
+.logo { color: #63df91; font-size: 21px; font-weight: bold; }
+nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+nav a { color: white; text-decoration: none; font-size: 13px; margin-left: 12px; }
+
+#langBtn { margin-left: 12px; padding: 6px 12px; border: 1px solid #70e99a; border-radius: 6px; background: transparent; color: #70e99a; font-weight: bold; font-size: 13px; }
+
+.hero {
+    min-height: 85vh; padding: 30px 20px; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    background: linear-gradient(#07181099, #071810dd), url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200");
+    background-size: cover; background-position: center;
+}
+.hero h1 { font-size: 43px; color: #70e99a; margin-bottom: 20px; }
+.hero p { max-width: 550px; line-height: 1.8; color: #e0eee4; }
+
+.btn { display: inline-block; margin-top: 25px; padding: 14px 25px; background: #35b96b; color: white; text-decoration: none; border-radius: 7px; font-weight: bold; }
+
+section { padding: 65px 22px; text-align: center; }
+h2 { color: #70e99a; font-size: 28px; margin-bottom: 20px; }
+.description { color: #c4d6ca; line-height: 1.9; max-width: 700px; margin: auto; }
+
+.cards { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 30px; }
+.card { background: #112b1c; padding: 25px; border: 1px solid #244b32; border-radius: 12px; }
+.card h3 { color: #70e99a; margin-bottom: 12px; }
+.card p { color: #c4d6ca; line-height: 1.7; }
+.number { font-size: 35px; margin-bottom: 12px; }
+
+.gallery .card { padding: 0; overflow: hidden; text-align: left; }
+.gallery .card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+.gallery .card h3, .gallery .card p { padding: 0 18px; }
+.gallery .card h3 { margin-top: 16px; }
+.gallery .card p { padding-bottom: 18px; }
+
+/* Fire map */
+.map-box { position: relative; max-width: 700px; margin: 30px auto 0; border-radius: 12px; border: 1px solid #244b32; overflow: hidden; background: #1d4a2c; }
+.map-img { display: block; width: 100%; height: 300px; object-fit: cover; }
+.dev { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: #35b96b; border: 3px solid white; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; transition: background-color 0.4s ease; }
+.dev.fire { background: #d93636; animation: pulse 0.6s infinite alternate; }
+.dev .flame { display: none; position: absolute; top: -34px; font-size: 32px; }
+.dev.fire .flame { display: block; }
+@keyframes pulse { from { transform: scale(1); } to { transform: scale(1.25); } }
+
+.legend { display: flex; align-items: center; justify-content: center; gap: 14px; max-width: 700px; margin: 15px auto 0; color: #c4d6ca; line-height: 1.6; text-align: left; }
+.legend img { width: 90px; height: 90px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+
+.map-btns { margin-top: 18px; }
+.map-btns button { padding: 12px 16px; margin: 5px; border: none; border-radius: 7px; background: #d93636; color: white; font-weight: bold; }
+.map-btns button.reset { background: #35b96b; }
+#fireStatus { margin-top: 15px; font-weight: bold; }
+
+.status { margin-top: 25px; padding: 22px; background: #112b1c; border-radius: 12px; }
+.status p { margin: 12px; color: #c4d6ca; }
+.status button { padding: 12px 18px; margin: 6px; border: none; border-radius: 7px; background: #35b96b; color: white; font-weight: bold; }
+
+footer { padding: 25px; background: #0d2418; color: #a9c4b2; text-align: center; font-size: 13px; }
+
+@media (min-width: 650px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 60px; }
+}
+
+body, header, footer, .card, .status, .hero, .btn, .status button, #langBtn {
+    transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+/* WARNING THEME */
+body.warning { background: #302900; }
+body.warning header, body.warning footer { background: #594900; }
+body.warning .card, body.warning .status { background: #665313; border-color: #b89520; }
+body.warning h2, body.warning .card h3, body.warning .logo, body.warning .hero h1, body.warning #langBtn { color: #ffe066; }
+body.warning #langBtn { border-color: #ffe066; }
+body.warning .btn, body.warning .status button { background: #d9a400; }
+body.warning .hero { background-image: linear-gradient(#66500099, #302900dd), url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200"); }
+
+/* ALERT THEME */
+body.alert { background: #300909; }
+body.alert header, body.alert footer { background: #590f0f; }
+body.alert .card, body.alert .status { background: #681b1b; border-color: #b83c3c; }
+body.alert h2, body.alert .card h3, body.alert .logo, body.alert .hero h1, body.alert #langBtn { color: #ff7777; }
+body.alert #langBtn { border-color: #ff7777; }
+body.alert .btn, body.alert .status button { background: #d93636; }
+body.alert .hero { background-image: linear-gradient(#650909aa, #300909ee), url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200"); }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌳 FOREST GUARD</div>
+    <nav>
+        <a href="#about" data-fr="À propos">About</a>
+        <a href="#technology" data-fr="Technologie">Technology</a>
+        <a href="#components" data-fr="Galerie">Gallery</a>
+        <a href="#map" data-fr="Carte">Map</a>
+        <a href="#demo" data-fr="Démo">Demo</a>
+        <button id="langBtn" onclick="toggleLang()">FR</button>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1 data-fr="PROTÉGEONS NOS FORÊTS">PROTECT OUR FORESTS</h1>
+    <p data-fr="Une technologie pour un avenir plus vert. Un concept intelligent de surveillance environnementale conçu pour aider à protéger les forêts et à identifier les changements environnementaux inhabituels.">Technology for a greener future. An intelligent environmental monitoring concept designed to help protect forests and identify unusual environmental changes.</p>
+    <a href="#about" class="btn" data-fr="DÉCOUVRIR NOTRE PROJET">DISCOVER OUR PROJECT</a>
+</div>
+
+<section id="about">
+    <h2 data-fr="À PROPOS DU PROJET">ABOUT THE PROJECT</h2>
+    <p class="description" data-fr="FOREST GUARD est un projet écologique qui propose un système intelligent de surveillance des environnements forestiers. À l'aide de capteurs environnementaux, le système observe la température, l'humidité et la qualité de l'air afin d'identifier des changements inhabituels pouvant nécessiter une vérification.">FOREST GUARD is an ecological project that proposes an intelligent system for monitoring forest environments. Using environmental sensors, the system observes temperature, humidity and air quality to identify unusual changes that may require further investigation.</p>
+</section>
+
+<section id="technology">
+    <h2 data-fr="COMMENT ÇA MARCHE ?">HOW DOES IT WORK?</h2>
+    <p class="description" data-fr="Le système proposé suit quatre étapes principales :">The proposed system follows four main steps:</p>
+    <div class="cards">
+        <div class="card"><div class="number">🌡️</div><h3 data-fr="01. SURVEILLER">01. MONITOR</h3><p data-fr="Des capteurs collectent des informations environnementales comme la température et l'humidité.">Sensors collect environmental information such as temperature and humidity.</p></div>
+        <div class="card"><div class="number">📊</div><h3 data-fr="02. ANALYSER">02. ANALYZE</h3><p data-fr="Un système programmable analyse les informations collectées et recherche des valeurs inhabituelles.">A programmable system analyzes the collected information and checks for unusual values.</p></div>
+        <div class="card"><div class="number">🔔</div><h3 data-fr="03. ALERTER">03. ALERT</h3><p data-fr="Si des conditions inhabituelles sont détectées, le système peut émettre un avertissement pour inspection.">If unusual conditions are detected, the system can issue a warning for further inspection.</p></div>
+        <div class="card"><div class="number">🌲</div><h3 data-fr="04. PROTÉGER">04. PROTECT</h3><p data-fr="Une information précoce aide à étudier les risques possibles et à protéger les écosystèmes forestiers.">Early information can help people investigate possible risks and protect forest ecosystems.</p></div>
+    </div>
+</section>
+
+<section id="components">
+    <h2 data-fr="GALERIE DU PROJET">PROJECT GALLERY</h2>
+    <div class="cards gallery">
+        <div class="card"><img src="prototype.jpg" alt="Prototype"><h3 data-fr="PROTOTYPE">PROTOTYPE</h3><p data-fr="Carte Arduino avec un écran affichant la température et l'humidité.">Arduino board with a display showing temperature and humidity.</p></div>
+        <div class="card"><img src="forest.jpg" alt="Forest"><h3 data-fr="LA FORÊT">THE FOREST</h3><p data-fr="L'écosystème que nous voulons surveiller et protéger.">The ecosystem we want to monitor and protect.</p></div>
+        <div class="card"><img src="tree-sensor.jpg" alt="Tree sensor"><h3 data-fr="CAPTEUR DE TERRAIN">FIELD SENSOR</h3><p data-fr="Un capteur solaire fixé sur un arbre.">A solar-powered sensor mounted on a tree.</p></div>
+        <div class="card"><img src="field-station.jpg" alt="Field station"><h3 data-fr="STATION DE TERRAIN">FIELD STATION</h3><p data-fr="Une unité résistante aux intempéries alimentée par un panneau solaire.">A weatherproof unit powered by a solar panel.</p></div>
+        <div class="card"><img src="network.jpg" alt="Sensor network"><h3 data-fr="RÉSEAU DE CAPTEURS">SENSOR NETWORK</h3><p data-fr="Les capteurs envoient les données à un nœud central et à un centre de contrôle.">Sensor nodes send data to a central node and a control center.</p></div>
+        <div class="card"><img src="system.jpg" alt="System architecture"><h3 data-fr="ARCHITECTURE DU SYSTÈME">SYSTEM ARCHITECTURE</h3><p data-fr="Les données passent par des stations de base et un serveur cloud jusqu'aux utilisateurs.">Data travels through base stations and a cloud server to users.</p></div>
+    </div>
+</section>
+
+<section id="map">
+    <h2 data-fr="CARTE DE LA FORÊT">FOREST MAP</h2>
+    <p class="description" data-fr="Trois appareils surveillent la forêt. Appuyez sur un bouton pour simuler un incendie.">Three devices monitor the forest. Press a button to simulate a fire.</p>
+
+    <div class="map-box">
+        <img src="map.jpg" alt="Forest map" class="map-img">
+        <div class="dev" id="dev1" style="top:30%; left:22%;">1<span class="flame">🔥</span></div>
+        <div class="dev" id="dev2" style="top:65%; left:55%;">2<span class="flame">🔥</span></div>
+        <div class="dev" id="dev3" style="top:35%; left:80%;">3<span class="flame">🔥</span></div>
+    </div>
+
+    <div class="legend">
+        <img src="tree-sensor.jpg" alt="Device">
+        <span data-fr="Cette image montre l'appareil : un capteur solaire fixé sur un arbre. Les cercles sur la carte indiquent son emplacement.">This image shows the device: a solar sensor mounted on a tree. The circles on the map mark its location.</span>
+    </div>
+
+    <div class="map-btns">
+        <button onclick="startFire(1)" data-fr="Feu : appareil 1">Fire: Device 1</button>
+        <button onclick="startFire(2)" data-fr="Feu : appareil 2">Fire: Device 2</button>
+        <button onclick="startFire(3)" data-fr="Feu : appareil 3">Fire: Device 3</button>
+        <button class="reset" onclick="stopFire()" data-fr="Réinitialiser">Reset</button>
+    </div>
+    <p id="fireStatus"></p>
+</section>
+
+<section id="demo">
+    <h2 data-fr="DÉMONSTRATION INTERACTIVE">INTERACTIVE DEMONSTRATION</h2>
+    <p class="description" data-fr="Essayez la démonstration pour comprendre le fonctionnement du système d'alerte proposé. Ce sont des états simulés, pas de vraies mesures de capteurs.">Try the demonstration to understand how the proposed warning system works. These are simulated states, not real sensor readings.</p>
+    <div class="status">
+        <h3 id="state">🟢 NORMAL CONDITIONS</h3>
+        <p id="message">No unusual conditions in this demonstration.</p>
+        <button onclick="changeState('normal')" data-fr="Normal">Normal</button>
+        <button onclick="changeState('warning')" data-fr="Avertissement">Warning</button>
+        <button onclick="changeState('alert')" data-fr="Alerte">Alert</button>
+    </div>
+</section>
+
+<footer>
+    <p>FOREST GUARD © 2026</p>
+    <p data-fr="Protéger la nature grâce à la technologie">Protecting Nature Through Technology</p>
+</footer>
+
+<script>
+let lang = "en";
+let mode = "normal";
+let fireDevice = 0, audioCtx = null, sirenTimer = null, osc = null;
+
+const texts = {
+    en: {
+        normal:  ["🟢 NORMAL CONDITIONS", "No unusual conditions in this demonstration."],
+        warning: ["🟡 WARNING", "Unusual environmental values detected. Further inspection is recommended."],
+        alert:   ["🔴 ALERT", "High-risk conditions simulated. An inspection is required."]
+    },
+    fr: {
+        normal:  ["🟢 CONDITIONS NORMALES", "Aucune condition inhabituelle dans cette démonstration."],
+        warning: ["🟡 AVERTISSEMENT", "Valeurs environnementales inhabituelles détectées. Une inspection est recommandée."],
+        alert:   ["🔴 ALERTE", "Conditions à haut risque simulées. Une inspection est nécessaire."]
+    }
+};
+
+const fireTexts = {
+    en: n => n ? "🔥 FIRE DETECTED near Device " + n + "! Alarm is ringing." : "🟢 All devices are normal.",
+    fr: n => n ? "🔥 INCENDIE détecté près de l'appareil " + n + " ! L'alarme sonne." : "🟢 Tous les appareils sont normaux."
+};
+
+document.querySelectorAll("[data-fr]").forEach(el => {
+    el.dataset.en = el.innerHTML.trim();
+});
+
+function changeState(newMode) {
+    mode = newMode;
+    document.body.className = mode === "normal" ? "" : mode;
+    document.getElementById("state").innerHTML = texts[lang][mode][0];
+    document.getElementById("message").innerHTML = texts[lang][mode][1];
+}
+
+function refreshMap() {
+    for (let i = 1; i <= 3; i++) {
+        document.getElementById("dev" + i).classList.toggle("fire", i === fireDevice);
+    }
+    document.getElementById("fireStatus").textContent = fireTexts[lang](fireDevice);
+}
+
+function startSiren() {
+    stopSiren();
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.15;
+    osc.type = "square";
+    osc.frequency.value = 900;
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    let high = false;
+    sirenTimer = setInterval(() => {
+        osc.frequency.value = high ? 900 : 600;
+        high = !high;
+    }, 400);
+}
+
+function stopSiren() {
+    clearInterval(sirenTimer);
+    if (osc) { osc.stop(); osc = null; }
+}
+
+function startFire(n) {
+    fireDevice = n;
+    changeState("alert");
+    startSiren();
+    refreshMap();
+}
+
+function stopFire() {
+    fireDevice = 0;
+    changeState("normal");
+    stopSiren();
+    refreshMap();
+}
+
+function toggleLang() {
+    lang = lang === "en" ? "fr" : "en";
+    document.documentElement.lang = lang;
+    document.getElementById("langBtn").textContent = lang === "en" ? "FR" : "EN";
+    document.querySelectorAll("[data-fr]").forEach(el => {
+        el.innerHTML = lang === "fr" ? el.dataset.fr : el.dataset.en;
+    });
+    changeState(mode);
+    refreshMap();
+}
+
+refreshMap();
+</script>
+
+</body>
+</html>
